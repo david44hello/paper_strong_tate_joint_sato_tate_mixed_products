@@ -1,0 +1,14 @@
+Dual-Scope License Notice
+
+1. Manuscript (`strong_tate_joint_sato_tate_mixed_products_v2.pdf`, `strong_tate_joint_sato_tate_mixed_products_v2.tex`, `strong_tate_joint_sato_tate_mixed_products_v1.pdf`, `strong_tate_joint_sato_tate_mixed_products.tex`):
+   Copyright (C) Dave Goel 2026. All rights reserved.
+
+2. Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation):
+   Copyright (C) Dave Goel 2026.
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use these files except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   See `LICENSE-APACHE` for the full text of the Apache License, Version 2.0.
