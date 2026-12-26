@@ -1,9 +1,9 @@
 # Strong Tate Conjecture Proven for All Products of High-Picard-Rank K3 Surfaces and Their Cousins
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-26)  
+**Version:** `v5` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/JJRDE.TCCAC  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25646158  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25670468  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25464831  
 **Hexagon Math:** https://hexagonmath.org/2612.05380
 
@@ -11,10 +11,14 @@
 
 We prove the strong Tate conjecture in every codimension over every number field D for arbitrary finite products of forms of ℚ-model projective K3^[n]-type hyperkähler varieties (n ≥ 1) and of ℚ-model smooth cubic fourfolds, of transcendental rank at most four in degrees two and four respectively (including forms of ℚ-model K3 surfaces of geometric Picard number at least 18). These combine with abelian varieties geometrically isogenous to products of elliptic curves, CM abelian varieties, and abelian varieties over totally real or CM fields with full self-adjoint real multiplication rational over those fields. Outside a sufficiently large finite set S of places, we prove joint Sato–Tate equidistribution relative to π_D^S(x) with error O(√x log(2x)) for every finite-dimensional continuous character of the full joint compact group and finite Galois condition, and show that each pure tensor subquotient's normalized incomplete L-function divided by its incomplete invariant Dedekind zeta factors extends holomorphically without zeros to Re s > 1/2, removing earlier two-factor and finite-action limits for these products.
 
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_strong_tate_joint_sato_tate_mixed_products/tree/main/lean
+
 ## Contents
 
-- `paper/strong_tate_joint_sato_tate_mixed_products_v4.pdf`: the paper (v4, 20 pages).
-- `paper/strong_tate_joint_sato_tate_mixed_products_v4.tex`: its LaTeX source.
+- `paper/strong_tate_joint_sato_tate_mixed_products_v5.pdf`: the paper (v5, 20 pages).
+- `paper/strong_tate_joint_sato_tate_mixed_products_v5.tex`: its LaTeX source.
 - `paper/fig1_mixed_scope.pdf, paper/fig2_lfunction_halfplane.pdf`: the figures.
 - `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
