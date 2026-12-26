@@ -2,9 +2,20 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,bm,booktabs,enumitem,microtype}
+\usepackage{amsmath,amssymb,amsthm,array,mathtools,mathrsfs,bm,booktabs,capt-of,enumitem,graphicx,microtype,needspace}
 \usepackage[margin=1in]{geometry}
+\usepackage{xurl}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{0.96}
+\renewcommand{\bottomfraction}{0.96}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.88}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{6}
 
 \hypersetup{
   pdftitle={Strong Tate Conjecture Proven for All Products of High-Picard-Rank K3 Surfaces and Their Cousins},
@@ -17,8 +28,11 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -56,33 +70,66 @@
 \subjclass[2020]{Primary 14C25; Secondary 11G40, 11F80, 14J28}
 \keywords{strong Tate conjecture, joint Sato--Tate conjecture, K3 surfaces, cubic fourfolds, hyperk\"ahler varieties, abelian varieties}
 
+\urlstyle{same}
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25464832}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25464832}{December 20, 2026, 22:12 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JJRDE.TCCAC}{mathpreprints.org/JJRDE.TCCAC}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove the strong Tate conjecture in every codimension for arbitrary products and powers of K3 surfaces over the rationals of geometric Picard number at least eighteen and cubic fourfolds over the rationals of transcendental rank at most four.
-The result holds over every number field, including for forms of these varieties.
-We also allow hyperk\"ahler varieties of K3 Hilbert scheme type over the rationals of transcendental rank at most four, and abelian varieties geometrically isogenous to products of elliptic curves, CM abelian varieties and varieties with full self-adjoint real multiplication over totally real or CM fields.
-We prove joint Sato--Tate equidistribution with error $O(\sqrt{x}\log x)$ for each fixed character and finite Galois condition.
-For every pure tensor subquotient the normalized incomplete $L$-function divided by its invariant zeta factors is holomorphic and nonvanishing on $\Re s>1/2$.
-We remove the earlier bound of two independent simple factors and restrictions on finite actions by lifting the projective actions over their stabilizer fields and retaining the multiplicity spaces in the comparison at primes.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+We prove the strong Tate conjecture in every codimension over every number field $D$ for arbitrary finite products of forms of $\Q$-model projective $\mathrm{K3}^{[n]}$-type hyperk\"ahler varieties ($n\ge 1$) and of $\Q$-model smooth cubic fourfolds, of transcendental rank at most four in degrees two and four respectively (including forms of $\Q$-model K3 surfaces of geometric Picard number at least $18$).
+These combine with abelian varieties geometrically isogenous to products of elliptic curves, CM abelian varieties, and abelian varieties over totally real or CM fields with full self-adjoint real multiplication rational over those fields.
+Outside a sufficiently large finite set $S$ of places, we prove joint Sato--Tate equidistribution relative to $\pi_D^S(x)$ with error $O(\sqrt{x}\log(2x))$ for every finite-dimensional continuous character of the full joint compact group and finite Galois condition, and show that each pure tensor subquotient's normalized incomplete $L$-function divided by its incomplete invariant Dedekind zeta factors extends holomorphically without zeros to $\Re s>1/2$, removing earlier two-factor and finite-action limits for these products.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_strong_tate_joint_sato_tate_mixed_products/tree/main/timestamps}{timestamp proofs} on GitHub):
-\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-20, 22:10 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_strong_tate_joint_sato_tate_mixed_products/tree/v1}).
-\item \textbf{2026-12-20, 22:12 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25464832}{doi:10.5281/zenodo.25464832} (latest version at \href{https://doi.org/10.5281/zenodo.25464831}{doi:10.5281/zenodo.25464831}).
-\end{itemize}}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JJRDE.TCCAC}{mathpreprints.org/JJRDE.TCCAC} and \href{https://github.com/david44hello/paper_strong_tate_joint_sato_tate_mixed_products/tree/main/timestamps}{timestamp proofs}):\begin{itemize}[leftmargin=1.0em,topsep=0pt,itemsep=0pt,parsep=0pt]\raggedright\item \textbf{2026-12-20, 22:12 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25464832}{doi:10.5281/zenodo.25464832} (latest \href{https://doi.org/10.5281/zenodo.25464831}{25464831}) \textperiodcentered{} \href{https://github.com/david44hello/paper_strong_tate_joint_sato_tate_mixed_products/tree/v1}{GitHub v1}\item \textbf{2026-12-21, 09:27 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25480923}{doi:10.5281/zenodo.25480923} \textperiodcentered{} \href{https://github.com/david44hello/paper_strong_tate_joint_sato_tate_mixed_products/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.05380}{Hexagon 2612.05380}\item \textbf{2026-12-22, 15:31 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25530089}{doi:10.5281/zenodo.25530089} \textperiodcentered{} \href{https://github.com/david44hello/paper_strong_tate_joint_sato_tate_mixed_products/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://mathpreprints.org/JJRDE.TCCAC/mv3/}{mv3}\item \textbf{2026-12-26, 03:50 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25646158}{doi:10.5281/zenodo.25646158} \textperiodcentered{} \href{https://github.com/david44hello/paper_strong_tate_joint_sato_tate_mixed_products/tree/v4}{GitHub v4}\end{itemize}}
 \footnotetext[2]{Lean formalization forthcoming.}
-\footnotetext[3]{Polished version of paper forthcoming.}
+\setcounter{footnote}{2}
 
 \section{Introduction}
+
+In his 1965 paper \cite[Conjectures~1 and~2]{Tate1965}, Tate formulated the conjecture that now sits under algebraic geometry on Wikipedia's \emph{List of unsolved problems in mathematics}.
+For a smooth projective variety $X$ over a number field $D$, his strong conjecture predicts that the pole order of $L(H^{2j}(X),s)$ at $s=j+1$ equals both the dimension of the Galois-invariant $\ell$-adic cohomology and the rank of rational codimension-$j$ algebraic cycles modulo homological equivalence.
+Beside it stands Serre's generalized Sato--Tate conjecture \cite{Serre1968}, \cite[\S13]{Serre1994}, which governs the joint Haar statistics of normalized Frobenius classes across good primes, together with Harris's question \cite[p.~2]{Harris2009} on the independence of Frobenius angles for three or more factors.
+Even for high-Picard-rank K3 surfaces and smooth cubic fourfolds, prior mixed results stopped at two independent simple monodromy factors, required totally real or CM base fields, and imposed conditions on finite Galois actions.
+Passing beyond two factors requires handling arbitrary finite Galois exchanges among spin components at the same prime.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{fig1_mixed_scope.pdf}
+\caption{Mixed-product scope in the $(r, t_{\max})$ plane, where $r$ counts independent simple factors of $\Lie(G^{\circ,\mathrm{der}})$ ($\mathfrak{sl}_2$ in (a)--(c)) and $t_{\max}$ is the maximum transcendental rank among K3, $\mathrm{K3}^{[n]}$, and cubic fourfold factors (right axis: K3 Picard number $\rho = 22 - t_{\max}$; bottom strip $t_{\max}=0$: pure abelian products). The band $0 < t_{\max} < 2$ is impossible because $h^{2,0}=1$ (or $h^{3,1}=1$) forces $t \ge 2$. (a) Earlier mixed results \cite[Theorem~C]{GoelK} stopped at $r \le 2$ over totally real or CM grounds with finite-action and dihedral CM restrictions; arbitrary-$r$ theorems covered only pure elliptic products \cite{ChenEC} or full real multiplication over a common totally real or CM field \cite{GoelRM}. (b) Theorems~\ref{thm:tate}--\ref{thm:law} resolve $t_{\max} \le 4$ for all $r \ge 0$ over any number field $D$ with arbitrary finite actions for forms of $\Q$-models in (a)--(b) mixed with elliptic, CM, and totally real or CM full self-adjoint real-multiplication factors in (c), including Example~\ref{ex:five-plane}.}
+\label{fig:scope}
+\end{figure}
+
+\begin{figure}[p!]
+\centering
+\includegraphics[width=0.83\textwidth]{fig2_lfunction_halfplane.pdf}
+\caption{Analytic domain in the complex $s$-plane for the normalized incomplete quotient $L^S(T,s+w/2)/\zeta_D^S(s)^{e(T)}$ of a pure tensor subquotient $T$ of weight $w$ (with invariant dimension $e(T)$) from a general mixed product escaping \cite{ChenEC,GoelRM} (such as Example~\ref{ex:five-plane}) with $r \ge 3$ independent active $\mathfrak{sl}_2$ factors. (a) Previously, holomorphy and nonvanishing were known only in $\Re s > 1$, leaving continuation to $s=1$ and the pole order $e(T)$ open. (b) Theorems~\ref{thm:tate} and~\ref{thm:analytic} extend the quotient holomorphically and without zeros to $\Re s > 1/2$, showing that the pole order at $s=1$ equals $e(T)$ (and equals $\dim_\Q \mathrm{CH}^j_{\rm hom}(X/D)_\Q$ when $T=H^{2j}(X)$). Continuation across $\Re s = 1/2$ is not asserted here.}
+\label{fig:lfunc}
+
+\vspace{0.42\baselineskip}
+\captionof{table}{Comparison of prior results on the strong Tate conjecture and joint Sato--Tate equidistribution for products with Theorems~\ref{thm:tate}--\ref{thm:law}.}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{3.80cm}>{\raggedright\arraybackslash}p{2.30cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{4.20cm}@{}}
+\toprule
+Result & Factor families & Counting field $D$ & Active $\mathfrak{sl}_2$ factors & Scope and analytic region \\
+\midrule
+Li--Zhang \cite{LiZhang2022} & Powers of 2 elliptic curves, selected 3--4 curve products, $A$ and $A^2$ ($A$ abelian surface) & Totally real or CM (totally real for $A, A^2$) & $\le 2$ (selected 3--4) & Strong Tate pole equality via potential automorphy; meromorphic incomplete $L$-functions \\
+Earlier work \cite[Thm.~C]{GoelK} & K3, $\mathrm{K3}^{[n]}$, cubics ($t \le 4$), Kummer/OG, abelian surfaces & Totally real or CM (cyclic towers) & $\le 2$ & Strong Tate \& Sato--Tate; finite-action test \& dihedral CM condition; completed functional equations \\
+Earlier work \cite{GoelRM} & Full self-adjoint RM abelian varieties (common model field) & Finite ext.\ of common totally real/CM field & Arbitrary & Strong Tate, joint Sato--Tate, $\Re s > 1/2$ (generalized Riemann hypothesis for single/pairwise) \\
+Chen \cite{ChenEC} & Elliptic-product abelian varieties (and elliptic-dominated varieties \cite[Cor.~13.2]{ChenEC}) & Arbitrary & Arbitrary & Strong Tate, joint Sato--Tate for non-CM elliptic curves, $\Re s > 1/2$ \\
+\textbf{This paper} (Thms.~\ref{thm:tate}--\ref{thm:law}) & \textbf{Arbitrary mixed products:} forms of $\Q$-models of K3 ($\rho \ge 18$), $\mathrm{K3}^{[n]}$, cubics ($t \le 4$); elliptic, CM, and full rational self-adjoint RM (totally real/CM models) & \textbf{Arbitrary} & \textbf{Arbitrary} (unbounded) & \textbf{Strong Tate (all codim.), full compact-group joint Sato--Tate with error $O(\sqrt{x}\log(2x))$, $\Re s > 1/2$; no finite-action or dihedral CM limits} \\
+\bottomrule
+\end{tabular}
+\end{figure}
 
 Consider a prime at which Frobenius interchanges the two spin
 factors of a four-dimensional transcendental representation.
@@ -93,11 +140,12 @@ produce many such exchanges at the same prime. Even knowing a
 joint law after splitting all the factors would leave the signs
 at the original primes undetermined.
 
+\needspace{6\baselineskip}
 We obtain three results.
 \begin{enumerate}[label=(\roman*)]
 \item We prove the analytic pole formula with algebraic cycle rank
 for all degrees $2j$ on the mixed products below, with no bound on
-the number of independent factors or test on the finite divisor action.
+the number of independent factors or restriction on the finite divisor action.
 \item We give a quantitative law for all characters of the actual
 joint compact group, including its components and finite Galois data.
 \item We prove prime estimates and a zero-free region after removal
@@ -121,12 +169,13 @@ rank at most four in degree four.
 elliptic curves and CM abelian varieties over any number fields,
 and abelian varieties over totally real or CM number fields with
 self-adjoint real multiplication of degree their dimension over
-those fields. More precisely the real field acts by rational
+those fields. More precisely, a totally real field acts by rational
 endomorphisms over the model field and is fixed pointwise by the
 Rosati involution of a polarization there.
 \end{enumerate}
 A form here needs only to be geometrically isomorphic to the
-specified model. Transcendental rank refers to the dimension of
+specified model, and the counting field $D$ need have no inclusion
+relation with the model fields. Transcendental rank refers to the dimension of
 the orthogonal complement of geometric divisor classes for the
 Beauville--Bogomolov pairing, or of geometric codimension-two
 classes for the middle pairing on a cubic. All the statements
@@ -141,7 +190,14 @@ Write $\chi_\ell$ for the cyclotomic character, of value $q_v=Nv$
 at arithmetic Frobenius away from $\ell$. Omit a sufficiently large
 finite set $S$ of places, including those above $\ell$ and of bad
 reduction. The counting function $\pi_D^S(x)$ counts the remaining
-primes of norm at most $x$.
+primes of norm at most $x$. For any continuous finite-dimensional
+$\Omega$-representation $T$ of $\Gamma_D$ unramified outside $S$,
+we form the incomplete $L$-function
+\[
+  L^S(T,s)=\prod_{v\notin S}\det\!\bigl(1-q_v^{-s}\Frob_v^{\rm geom}\big|_T\bigr)^{-1},
+\]
+and write $\zeta_D^S(s)=\prod_{v\notin S}(1-q_v^{-s})^{-1}$ for the
+incomplete Dedekind zeta function of $D$.
 
 \begin{theorem}[Strong Tate]\label{thm:tate}
 For every $0\le j\le\dim X$,
@@ -183,8 +239,10 @@ Constants in all estimates may depend on the fixed data.
 \end{theorem}
 
 For a list of these $T$'s and a finite Galois quotient $\Delta$
-of $\Gamma_D$, take the joint Zariski closure on the duals,
-$\chi_\ell$ and the finite label. Let $C$ be a maximal compact
+of $\Gamma_D$, we pass to duals so that arithmetic Frobenius on the
+duals carries the same spectra as geometric Frobenius on the $T$'s,
+and take the joint Zariski closure on the duals, $\chi_\ell$ and the
+finite label. Via $\Omega\simeq\C$, let $C$ be a maximal compact
 subgroup of the complex kernel of the cyclotomic coordinate.
 Write $k_v$ for the class in $C$ obtained from semisimple arithmetic
 Frobenius by dividing in each dual by $q_v^{w/2}$ and in the
@@ -204,35 +262,48 @@ In each nonempty condition the limiting distribution on classes
 is the corresponding conditional Haar distribution.
 \end{theorem}
 
+\begin{example}[A five-plane mixed product]\label{ex:five-plane}
+To illustrate a product that escapes every earlier class at once, we take $A=J_0(23)$ over $\Q$, an absolutely simple abelian surface with real multiplication by $\Q(\sqrt{5})$ \cite[\S3, p.~254]{Doi1963}, and let $S=\mathrm{Km}(A)$ be its Kummer K3 surface over $\Q$. Then $S$ has geometric Picard number $18$ and transcendental rank $4$, giving two independent active planes. Next we set $K=\Q(\sqrt[3]{2})$, choose an elliptic curve $E/K$ with $j(E)=1/(3-\sqrt[3]{2})$, and form $B=\operatorname{Res}_{K/\Q}E$. At a place over $5$ in the $S_3$-splitting field of $x^3-2$, exactly one conjugate of $j(E)$ has a pole, so the three conjugates of $E$ are non-CM, pairwise geometrically nonisogenous, and nonisogenous to factors of $A$; since $K$ has mixed signature, the isogeny class of $E$ cannot descend to any totally real or CM field. Thus $S\times B$ carries five independent $\mathfrak{sl}_2$ factors; since $J_0(23)$ is absolutely simple, $S$ is not dominated by products of elliptic curves, so $S\times B$ sits outside \cite{GoelK} (at most two factors), \cite{ChenEC} (including Corollary~13.2), and \cite{GoelRM} (totally real or CM model fields). Writing $t_p$ for the normalized Frobenius trace on $H^2_{\rm tr}(S)(1)$, $b_p$ for that on $H^1(B)$, and $k_p\in\{0,1,3\}$ for the number of roots of $x^3-2\pmod p$, Theorem~\ref{thm:law} gives conditional fourth moments $\mathbf{E}[(t_p b_p)^4\mid k_p]=0, 8, 96$ on the three Chebotarev classes of densities $1/3, 1/2, 1/6$. Their average is $20$, matching the pole order $20$ at $s=1$ of the normalized $L$-function $L^S(T,s+2)$ for $T=(H^2_{\rm tr}(S)(1)\otimes H^1(B))^{\otimes 4}$ in Theorem~\ref{thm:analytic} (and its contribution to the codimension-$6$ algebraic cycle rank of $(S\times B)^4$ in Theorem~\ref{thm:tate}).
+\end{example}
+
 \subsection{Previous results and the comparison}
 
-Theorem~C of \cite{GoelK} treats mixed products with at most
-two independent simple Lie factors and restrictions on the finite
-actions. Its cycle argument also imposes a condition on dihedral
-CM fields. We use its one-object transcendental law, geometric
-splittings and spin realizations. Our results on incomplete
-functions do not assert the completed equations of that work.
-Chen \cite{ChenEC} treats elliptic factors over any number field,
-and \cite{GoelRM} treats full real multiplication over a common
-totally real or CM field. These individual distribution theorems
-will suffice even when the models and the counting field have
-no inclusion relation.
+Figures~\ref{fig:scope}--\ref{fig:lfunc} and Table~\ref{tab:comparison} place Theorems~\ref{thm:tate}--\ref{thm:law} beside earlier work.
+For abelian varieties, Faltings \cite{Faltings1983} proved semisimplicity and the Tate conjecture for endomorphisms.
+For K3 surfaces, cubic fourfolds, and hyperk\"ahler varieties, foundational Hodge-group and Kuga--Satake cycle results go back to Zarhin \cite{Zarhin1983}, Beauville and Donagi \cite{BeauvilleDonagi1985}, Andr\'e \cite{Andre1996}, and Floccari, Fu, and Zhang \cite{FloccariFuZhang2021}.
+On the analytic side, potential automorphy established the Sato--Tate conjecture for Hilbert modular forms \cite{BLGG2011} and for elliptic curves over CM fields \cite{ACC2023}, while full symmetric power functoriality for Hilbert modular forms was proved in \cite{NewtonThorne2026}.
+Li and Zhang \cite{LiZhang2022} deduced the strong Tate conjecture for powers of two elliptic curves and selected products of three or four curves over totally real or CM fields, as well as for $A$ and $A^2$ for an abelian surface $A$ over a totally real field, while our earlier preprints treated K3 surfaces of Picard number at least $18$ over $\Q$ \cite{GoelK3}, products of two abelian surfaces over totally real fields \cite{GoelAS}, and Chebotarev--Sato--Tate laws for all $33$ nongeneric abelian surface groups in number-field towers \cite{GoelCST}.
 
-Our analytic inputs are recent preprints. We use the restriction
-method of \cite{OAI} through the geometric constructions of
-\cite{ChenRM}, the many-interval argument of \cite{ChenEC} and
-its transfer in \cite{GoelRM}. We combine the moving varieties
-of \cite{GoelRM} with the moving endomorphisms of
-\cite[\S5]{ChenRM}. A rational simple factor and a single line
-in a multiplicity space suffice for each lifted plane. The change
-of marking introduces a sign, canceled by the action on this line.
-The resulting compact group is used for estimates before we know
-its connected projections. A domination argument then identifies
-the projections needed for each induced tensor. For algebraic
-classes we use the CM Hodge and abelian Mumford--Tate theorems
-of \cite{OpenAICM,OpenAIMT}.
+Over any number field $D$, Chen \cite{ChenEC} proves the strong Tate conjecture in every codimension for abelian varieties over $D$ geometrically isogenous to products of elliptic curves. He also shows that the normalized incomplete $L$-functions of pure tensor subquotients built from elliptic curves extend holomorphically without zeros to $\Re s>1/2$, and proves quantitative joint Sato--Tate equidistribution for pairwise geometrically nonisogenous non-CM elliptic curves as primes range over any Frobenius conjugacy class of a finite Galois extension of $D$. He further deduces the strong Tate pole formula for smooth projective varieties whose cohomology is dominated, via algebraic correspondences, by products of elliptic curves \cite[Corollary~13.2]{ChenEC}. Finally, he constructs an explicit eight-dimensional simple abelian variety over $\Q$ whose square has a pole of order $95$ at $s=9$ in its middle-cohomology $L$-function \cite[\S15]{ChenEC}.
 
-\section{From a representation to a marked variety}
+We build directly on two ingredients from \cite{ChenEC}: the Sato--Tate distribution law for a single non-CM elliptic curve over an arbitrary number field \cite[Theorem~1.1]{ChenEC}, and the prime-sum argument over many intervals in \cite[\S12]{ChenEC}. In this paper we extend beyond elliptic curves. Over every number field $D$, we prove the strong Tate conjecture, the prime estimates and half-plane nonvanishing of Theorem~\ref{thm:analytic} for every pure tensor subquotient, and quantitative joint Sato--Tate equidistribution for arbitrary mixed products of the varieties in (a)--(c). Alongside elliptic curves, our classes (a)--(c) allow forms over $D$ of $\Q$-model $\mathrm{K3}^{[n]}$ ($n\ge 1$) and cubic-fourfold factors of transcendental rank at most four, general higher-dimensional CM abelian varieties, and totally real or CM full rational self-adjoint real-multiplication factors. In contrast to elliptic curves, a generic K3 surface of Picard number $18$ or $19$ has non-elliptic simple abelian factors in its Kuga--Satake variety (as in Example~\ref{ex:five-plane}), while higher-dimensional CM abelian varieties can carry exceptional algebraic cycles not generated by products of divisors. Moreover, Theorem~\ref{thm:law} establishes quantitative equidistribution for every continuous character of the joint compact group $C$, even when $C$ is disconnected and its components exchange factors or act nontrivially on multiplicity spaces.
+
+In the non-elliptic direction, Theorem~C of \cite{GoelK} proved completed functional equations, strong Tate, and joint Sato--Tate for mixed products of cubic fourfolds, hyperk\"ahler varieties (including generalized Kummer and O'Grady families), and certain abelian surfaces over a totally real or CM base.
+That theorem required at most two independent simple Lie factors, restrictions on finite divisor actions and quadratic ordering fields, and a dihedral CM condition on algebraic cycles.
+Here we draw on \cite{GoelK} for single-object transcendental distributions, geometric splittings, and spin realizations, while we remove the two-factor ceiling, the base-field signature restrictions, the finite-action test, and the dihedral CM cycle condition for all varieties in (a)--(c).
+On the other hand, we do not assert the completed functional equations of \cite{GoelK}, nor do we treat generalized Kummer and O'Grady factors in general.
+Similarly, \cite{GoelRM} proved joint Sato--Tate, strong Tate, and (for single symmetric powers and pairwise Rankin--Selberg convolutions) the generalized Riemann hypothesis for abelian varieties with full real multiplication over a common totally real or CM field.
+In the present paper, we show that individual distribution laws over differing model fields already suffice, even when the model fields and the counting field $D$ have no inclusion relation.
+
+\emph{Overview of the proof.}
+Our analytic and geometric inputs come from the preprints \cite{OAI,OpenAICM,OpenAIMT}, \cite{ChenEC,ChenRM}, and \cite{GoelK,GoelRM}: specifically, the restriction method of \cite{OAI} via the marked geometric constructions of \cite{ChenRM}, the many-interval prime-sum method of \cite{ChenEC}, and its moving-variety transfer in \cite{GoelRM}.
+We carry out the proof in four stages:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Cutting and simultaneous moving-marking measurement (\S\S\ref{sec:cut}--\ref{sec:measure}).}
+Given an irreducible two-dimensional $\Gamma_K$-plane $W$ inside an abelian Tate module over an extension, Lemma~\ref{lem:cut} realizes $W$ in a polarized $K$-simple abelian variety $B/K$ with a Rosati-fixed totally real marking $E$ that may move under Galois.
+Combining \cite{GoelRM} with \cite[\S5]{ChenRM}, Theorem~\ref{thm:measure} corrects each Galois transport by a Skolem--Noether arrow $Q(g,i)$ and keeps the scalar $\kappa(g,i)$ on one multiplicity line; the sign discrepancies cancel along every path, yielding a compact matrix group $H\twoheadrightarrow\Sigma$ with quantitative prime estimates before we know its connected projections.
+\item \emph{Geometric witnesses and algebraic cycles (\S\ref{sec:geometry}).}
+In Proposition~\ref{prop:witness} we express the cohomology of every factor in (a)--(c) using tensor words in $\mathrm{PU}(2)$-witness planes and abelian characters.
+In Proposition~\ref{prop:cycles} we prove algebraicity of all Galois-invariant classes from Floccari's Kuga--Satake theorem \cite{FloccariKS}, the CM Hodge and abelian Mumford--Tate theorems of \cite{OpenAICM,OpenAIMT}, and Commelin's Tannakian closure \cite{Commelin}; applying \cite{OpenAICM} to the entire CM isogeny factor at once removes the dihedral CM restriction.
+\item \emph{Stabilizer descent and multiplicity spaces (\S\ref{sec:descent}).}
+For the dual $M$ of a pure tensor subquotient over $D$, we lift each projective simple-ideal action $\pi_i$ over its stabilizer field $K_i$ via Tate vanishing \cite{Patrikis} in Lemma~\ref{lem:lifts}.
+In Proposition~\ref{prop:orbit} we then write each type orbit as $\Ind_{\Gamma_E}^{\Gamma_D}(P\otimes\xi\otimes R)$ using tensor induction $P$, retaining the full finite-image multiplicity representation $R$ and algebraic Hecke character $\xi$ with no independence assumption on CM lines.
+\item \emph{Domination at primes, joint equidistribution, and strong Tate (\S\S\ref{sec:comparison}--\ref{sec:law}).}
+In Lemma~\ref{lem:full} we restrict each witness law from its model field $K$ to a common Galois extension $L$ and obtain a ball-volume domination bound ($O(r^3)$ in $\SO(3)$ versus $\Omega(r)$ in any proper closed subgroup), forcing $H_L$ onto the full product of $\SU(2)$'s without any inclusion between $K$ and $D$.
+We match all Frobenius power traces and invariant dimensions in \S\ref{sec:comparison} to prove Theorem~\ref{thm:analytic}, and in \S\ref{sec:law} we deduce Theorem~\ref{thm:law} via Stone--Weierstrass on $C$ and Theorem~\ref{thm:tate} at $s=1$.
+\end{enumerate}
+
+\section{From a representation to a marked variety}\label{sec:cut}
 
 \subsection{An arithmetic plane and a geometric marking}
 
@@ -613,7 +684,10 @@ by Chebyshev's bound. Partial summation gives both remaining
 assertions, with absolute convergence for the higher powers.
 \end{proof}
 
+
 \section{Geometric models and cycle classes}\label{sec:geometry}
+
+In this section we establish the two geometric inputs for the proof: in Proposition~\ref{prop:witness} we realize the cohomology of every factor in (a)--(c) through projective $\mathrm{PU}(2)$-witness planes and abelian characters, and in Proposition~\ref{prop:cycles} we show that all $\ell$-adic Galois invariants on $X/F$ come from rational algebraic cycles.
 
 We distinguish the field on which we know a distribution from the
 field over which a product is given. Call a plane $W$ as in
@@ -840,7 +914,10 @@ linear independence on extending coefficients. This proves the
 isomorphism.
 \end{proof}
 
+
 \section{Descent from individual planes}\label{sec:descent}
+
+We now lift each $\mathfrak{sl}_2$-ideal over its stabilizer field and factor out the full finite-image multiplicity representation over $D$.
 
 Fix a counting field $D$. Write $M$ for the \emph{dual} of a pure
 cohomological tensor subquotient of weight $w$ from the introduction.
@@ -1003,7 +1080,10 @@ even when all $m_i$ vanish the answer may involve both an infinite
 order character and an irreducible finite representation. We need
 no independence assumption about the CM characters.
 
+
 \section{The comparison at primes}\label{sec:comparison}
+
+We now connect the induced orbit decomposition of Section~\ref{sec:descent} to the simultaneous compact group $H$ of Theorem~\ref{thm:measure}. First, Lemma~\ref{lem:full} uses Haar mass domination on small balls to force maximal, mutually independent connected derived projections on $H_L$; we then match all Frobenius power traces and invariant dimensions to establish Theorem~\ref{thm:analytic}.
 
 Use Theorem~\ref{thm:measure} on the finite list from
 Proposition~\ref{prop:orbit} for all type orbits. Include the
@@ -1164,7 +1244,10 @@ $\Re s>1/2$. On $\Re s>1$ the Euler logarithms identify it
 with the quotient in Theorem~\ref{thm:analytic}, proving the
 claimed continuation.
 
+
 \section{The joint law and the pole formula}\label{sec:law}
+
+We now assemble Theorems~\ref{thm:law} and~\ref{thm:tate} from Theorem~\ref{thm:analytic} and Proposition~\ref{prop:cycles}. Realizing every irreducible character of the compact group $C$ inside homogeneous tensor words reduces the joint equidistribution law to our prime estimates for individual subquotients, and evaluating Theorem~\ref{thm:analytic} at $s=1$ matches the pole order to the algebraic cycle rank.
 
 \begin{proof}[Proof of Theorem~\ref{thm:law}]
 Let $\mathcal G$ be the joint closure in the introduction, with
@@ -1230,48 +1313,190 @@ so the pole order is exactly $e(T)$. Proposition~\ref{prop:cycles}
 identifies this dimension with the asserted cycle rank.
 \end{proof}
 
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:tate}--\ref{thm:law} remove the two-factor ceiling, base-field signature restrictions, finite-action tests, and dihedral CM cycle conditions separating elliptic-curve products from mixed products of high-Picard-rank K3 surfaces, $\mathrm{K3}^{[n]}$-type hyperk\"ahler varieties, cubic fourfolds, and abelian varieties.
+Three concrete obstructions remain. First, Proposition~\ref{prop:witness} uses single-plane witness laws from $\Q$-models in (a)--(b) (\cite{GoelK}) and totally real or CM models for real multiplication (\cite{GoelRM}). Second, Lemma~\ref{lem:cut} and \S\ref{sec:measure} require every simple ideal of $\Lie(G^{\circ,\mathrm{der}})$ to be $\mathfrak{sl}_2$ (transcendental rank at most four). Third, the many-interval transfer of \S\ref{sec:measure} controls incomplete quotients on $\Re s > 1/2$ without meromorphic continuation or functional equations across the critical line.
+Each obstruction yields a natural open problem.
+
+\begin{conjecture}[Arbitrary model fields]\label{conj:model-fields}
+Let $X/D$ be any finite product over an arbitrary number field $D$ whose factors are projective $\mathrm{K3}^{[n]}$-type hyperk\"ahler varieties ($n\ge 1$) of transcendental rank at most four in degree two, smooth cubic fourfolds of transcendental rank at most four in degree four, and abelian varieties geometrically isogenous to products of elliptic, CM, and full rational self-adjoint real-multiplication abelian varieties over arbitrary model fields. Then Theorems~\ref{thm:tate}--\ref{thm:law} hold for $X/D$.
+\end{conjecture}
+
+Since \S\S\ref{sec:cut}--\ref{sec:measure} and \S\S\ref{sec:descent}--\ref{sec:law} already work over arbitrary number fields, the sole missing input is a single-plane $\mathrm{PU}(2)$-witness law over general number fields for spin and real-multiplication planes, analogous to Chen's two-place rank comparison for non-CM elliptic curves \cite[\S\S6--10]{ChenEC}.
+
+\begin{conjecture}[Transcendental rank five and $\mathrm{Sp}_4$-type monodromy]\label{conj:rank-five}
+Theorems~\ref{thm:tate}--\ref{thm:law} extend to arbitrary mixed products over any number field $D$ allowing forms of $\Q$-model K3 surfaces ($\rho\ge 17$), projective $\mathrm{K3}^{[n]}$-type hyperk\"ahler varieties, and smooth cubic fourfolds of transcendental rank at most five.
+\end{conjecture}
+
+At transcendental rank five, algebraic cycles are known under the dihedral CM condition \cite[Theorem~D]{GoelK}, and Floccari's embedding into $U_\Q^{\oplus 3}\perp\langle -m\rangle$ \cite[Theorem~5.11(i)]{FloccariKS} still holds at $\rho=17$. The analytic barrier is that the connected derived spin group jumps from $\SL_2\times\SL_2$ to $\mathrm{Spin}_5\simeq\mathrm{Sp}_4$, requiring a marked restriction family and ball-volume domination test for $\mathrm{USp}(4)$ blocks (which would also open $r\ge 3$ generic abelian surfaces beyond \cite{GoelAS}).
+
+\begin{question}[Completed functional equations and GRH for three or more non-abelian factors]\label{q:completed-grh}
+For a general pure tensor subquotient $T$ of weight $w$ in Theorem~\ref{thm:analytic} involving three or more independent non-abelian $\mathfrak{sl}_2$ ideals over an arbitrary number field $D$, does the completed quotient $\Lambda_D(T, s+w/2)/\Lambda_D(\mathbf{1}, s)^{e(T)}$ extend to an entire function of order one satisfying the expected functional equation and the generalized Riemann hypothesis on $\Re s = 1/2$?
+\end{question}
+
+For at most two simple ideals over totally real or CM cyclic towers, completed functional equations hold by \cite{GoelK}, while for abelian or irreducible monomial constituents ($d=0$ with monomial multiplicity representation $R$) completed holomorphy and functional equations follow from Hecke's theory of Gr\"ossencharaktere. For three or more independent non-abelian $\mathfrak{sl}_2$ factors (and for general non-solvable Artin twists), crossing $\Re s = 1/2$ remains open without higher tensor-product functoriality, echoing Harris's question \cite[p.~2]{Harris2009}.
+
+\begin{question}[Effective joint Sato--Tate discrepancy]\label{q:discrepancy}
+Can the implicit constants in Theorems~\ref{thm:analytic}--\ref{thm:law} be made explicit in $[D:\Q]$, the conductor of $X$, and the highest weights of $\psi$, yielding a power-saving discrepancy bound $O_{X,D}(x^{-\delta})$ on conjugacy classes of $C$?
+\end{question}
+
+Explicit polynomial weight dependence in \S\ref{sec:measure} would give such bounds from Theorem~\ref{thm:law}.
+
+\begin{question}[Generalized Kummer and O'Grady hyperk\"ahler families]\label{q:kummer-og}
+Can arbitrary-factor mixed products over arbitrary number fields include forms of generalized Kummer varieties and O'Grady sixfolds and tenfolds over $\Q$ of transcendental rank at most four?
+\end{question}
+
+Extending Proposition~\ref{prop:witness} to odd-degree and Kuga--Satake algebraic splittings without the finite-action limits of \cite{GoelK} would include all deformation types of \cite[Theorem~A]{GoelK}.
+
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
-\bibitem{ChenEC} W.~Chen,
+\bibitem{ACC2023}
+P.~B. Allen, F.~Calegari, A.~Caraiani, T.~Gee, D.~Helm, B.~V. Le~Hung, J.~Newton, P.~Scholze, R.~Taylor, and J.~A. Thorne,
+\href{https://doi.org/10.4007/annals.2023.197.3.2}{\emph{Potential automorphy over CM fields}},
+Ann.\ of Math.\ (2) \textbf{197} (2023), 897--1113.
+
+\bibitem{Andre1996}
+Y.~Andr\'e,
+\href{https://doi.org/10.1007/BF01444219}{\emph{On the Shafarevich and Tate conjectures for hyper-K\"ahler varieties}},
+Math.\ Ann.\ \textbf{305} (1996), 205--248.
+
+\bibitem{BLGG2011}
+T.~Barnet-Lamb, T.~Gee, and D.~Geraghty,
+\href{https://doi.org/10.1090/S0894-0347-2010-00689-3}{\emph{The Sato--Tate conjecture for Hilbert modular forms}},
+J.\ Amer.\ Math.\ Soc.\ \textbf{24} (2011), 411--469.
+
+\bibitem{BeauvilleDonagi1985}
+A.~Beauville and R.~Donagi,
+\emph{La vari\'et\'e des droites d'une hypersurface cubique de dimension $4$},
+C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ I Math.\ \textbf{301} (1985), 703--706.
+
+\bibitem{ChenEC}
+W.~Chen,
 \href{https://hexagonmath.org/2612.04779v1}{\emph{Joint Sato--Tate for elliptic curves over arbitrary number fields}},
-Hexagon 2612.04779v1 (2026).
-\bibitem{ChenRM} W.~Chen,
+preprint, Hexagon 2612.04779v1 (2026).
+
+\bibitem{ChenRM}
+W.~Chen,
 \href{https://hexagonmath.org/2612.04936v1}{\emph{The generalized Riemann hypothesis for weight two newforms, their symmetric powers and Rankin--Selberg convolutions}},
-Hexagon 2612.04936v1 (2026).
-\bibitem{GoelK} D.~Goel,
-\href{https://hexagonmath.org/2612.03675v1}{\emph{Strong Tate conjecture proved for small transcendental cohomology of cubic fourfolds and their hyperk\"ahler cousins}},
-Hexagon 2612.03675v1 (2026).
-\bibitem{GoelRM} D.~Goel,
-\href{https://doi.org/10.5281/zenodo.25459805}{\emph{Generalized Riemann hypothesis proven for abelian varieties with real multiplication over totally real and CM fields}},
-Zenodo 25459805 (2026).
-\bibitem{OAI} OpenAI,
-\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}{\emph{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers}},
-December 19, 2026, commit \texttt{25d68c071b48}.
-\bibitem{OpenAICM} OpenAI,
-\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026}{\emph{The rational Hodge conjecture for CM abelian varieties}},
-October 6, 2026.
-\bibitem{OpenAIMT} OpenAI,
-\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026}{\emph{The Mumford--Tate conjecture for abelian varieties}},
-December 2026.
-\bibitem{Patrikis} S.~Patrikis,
-\href{https://arxiv.org/abs/1207.6724v4}{\emph{Variations on a theorem of Tate}},
-arXiv:1207.6724v4 (2014).
-\bibitem{Schappacher}
-N.~Schappacher,
-\href{https://irma.math.unistra.fr/~schappa/NSch/Publications_files/1988a_PeriodsHecke.pdf}{\emph{Periods of Hecke Characters}},
-Lecture Notes in Mathematics \textbf{1301}, Springer, 1988.
+preprint, Hexagon 2612.04936v1 (2026).
+
 \bibitem{Commelin}
 J.~Commelin,
 \href{https://doi.org/10.14231/AG-2019-028}{\emph{The Mumford--Tate conjecture for products of abelian varieties}},
 Algebr.\ Geom.\ \textbf{6} (2019), 650--677.
+
+\bibitem{Doi1963}
+K.~Doi,
+\href{https://ir.library.osaka-u.ac.jp/repo/ouka/all/4226/omj15_02_05.pdf}{\emph{On the Jacobian varieties of the fields of elliptic modular functions}},
+Osaka Math.\ J.\ \textbf{15} (1963), no.~2, 249--256.
+
+\bibitem{Faltings1983}
+G.~Faltings,
+\href{https://doi.org/10.1007/BF01388432}{\emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern}},
+Invent.\ Math.\ \textbf{73} (1983), 349--366; Erratum, Invent.\ Math.\ \textbf{75} (1984), 381.
+
 \bibitem{FloccariKS}
 S.~Floccari,
 \href{https://arxiv.org/abs/2501.02315}{\emph{K3 surfaces associated with varieties of generalized Kummer type}},
 Geom.\ Topol.\ \textbf{30} (2026), 1129--1154.
+
+\bibitem{FloccariFuZhang2021}
+S.~Floccari, L.~Fu, and Z.~Zhang,
+\href{https://doi.org/10.1142/S0219199720500340}{\emph{On the motive of O'Grady's ten-dimensional hyper-K\"ahler varieties}},
+Commun.\ Contemp.\ Math.\ \textbf{23} (2021), 2050034.
+
+\bibitem{GoelCST}
+D.~Goel,
+\href{https://hexagonmath.org/2612.03683}{\emph{Chebotarev--Sato--Tate laws hold for all 33 nongeneric abelian surface groups in number field towers}},
+preprint, Hexagon 2612.03683 / \href{https://doi.org/10.5281/zenodo.25327275}{Zenodo 25327275} (December 17, 2026).
+
+\bibitem{GoelK3}
+D.~Goel,
+\href{https://hexagonmath.org/2612.03677}{\emph{Sato--Tate conjecture proved for K3 surfaces of Picard rank at least 18 over the rationals}},
+preprint, Hexagon 2612.03677 / \href{https://doi.org/10.5281/zenodo.25321945}{Zenodo 25321945} (December 17, 2026).
+
+\bibitem{GoelAS}
+D.~Goel,
+\href{https://hexagonmath.org/2612.03309}{\emph{Strong Tate conjecture proved for products of two abelian surfaces over totally real fields}},
+preprint, Hexagon 2612.03309 / \href{https://doi.org/10.5281/zenodo.25318208}{Zenodo 25318208} (December 17, 2026).
+
+\bibitem{GoelK}
+D.~Goel,
+\href{https://hexagonmath.org/2612.03675}{\emph{Strong Tate conjecture proved for small transcendental cohomology of cubic fourfolds and their hyperk\"ahler cousins}},
+preprint, Hexagon 2612.03675 / \href{https://doi.org/10.5281/zenodo.25321957}{Zenodo 25321957} (December 17, 2026).
+
+\bibitem{GoelRM}
+D.~Goel,
+\href{https://hexagonmath.org/2612.05217}{\emph{Generalized Riemann hypothesis proven for abelian varieties with real multiplication over totally real and CM fields}},
+preprint, Hexagon 2612.05217 / \href{https://doi.org/10.5281/zenodo.25459805}{Zenodo 25459805} (December 20, 2026).
+
+\bibitem{Harris2009}
+M.~Harris,
+\href{https://doi.org/10.1007/978-0-8176-4747-6_1}{\emph{Potential automorphy of odd-dimensional symmetric powers of elliptic curves and applications}},
+in \emph{Algebra, Arithmetic, and Geometry: In Honor of Yu.~I. Manin}, Vol.~II, Progr.\ Math.\ \textbf{270}, Birkh\"auser, Boston, 2009, 1--21.
+
+\bibitem{LiZhang2022}
+C.~Li and W.~Zhang,
+\href{https://doi.org/10.2140/ent.2022.1.41}{\emph{A note on Tate's conjectures for abelian varieties}},
+Essent.\ Number Theory \textbf{1} (2022), 41--50.
+
 \bibitem{MilneAV}
-J.~S. Milne, \href{https://www.jmilne.org/math/CourseNotes/AV110.pdf}{\emph{Abelian varieties}},
+J.~S. Milne,
+\href{https://www.jmilne.org/math/CourseNotes/AV110.pdf}{\emph{Abelian varieties}},
 University of Michigan lecture notes, version 1.1 (1998).
+
+\bibitem{NewtonThorne2026}
+J.~Newton and J.~A. Thorne,
+\href{https://doi.org/10.4007/annals.2026.203.1.4}{\emph{Symmetric power functoriality for Hilbert modular forms}},
+Ann.\ of Math.\ (2) \textbf{203} (2026), 283--347.
+
+\bibitem{OAI}
+OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf}{\emph{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers}},
+preprint (December 19, 2026).
+
+\bibitem{OpenAICM}
+OpenAI,
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026}{\emph{The rational Hodge conjecture for CM abelian varieties}},
+preprint (October 6, 2026).
+
+\bibitem{OpenAIMT}
+OpenAI,
+\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026}{\emph{The Mumford--Tate conjecture for abelian varieties}},
+preprint (December 11, 2026).
+
+\bibitem{Patrikis}
+S.~Patrikis,
+\href{https://doi.org/10.1090/memo/1238}{\emph{Variations on a theorem of Tate}},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{258} (2019), no.~1238 (arXiv:1207.6724v4).
+
+\bibitem{Schappacher}
+N.~Schappacher,
+\href{https://irma.math.unistra.fr/~schappa/NSch/Publications_files/1988a_PeriodsHecke.pdf}{\emph{Periods of Hecke Characters}},
+Lecture Notes in Mathematics \textbf{1301}, Springer, 1988.
+
+\bibitem{Serre1968}
+J.-P. Serre,
+\emph{Abelian $\ell$-Adic Representations and Elliptic Curves},
+W.~A. Benjamin, New York, 1968.
+
+\bibitem{Serre1994}
+J.-P. Serre,
+\href{https://doi.org/10.1090/pspum/055.1/1265537}{\emph{Propri\'et\'es conjecturales des groupes de Galois motiviques et des repr\'esentations $\ell$-adiques}},
+in \emph{Motives} (Seattle, WA, 1991), Proc.\ Sympos.\ Pure Math.\ \textbf{55}, Part~1, Amer.\ Math.\ Soc., Providence, RI, 1994, 377--400.
+
+\bibitem{Tate1965}
+J.~T. Tate,
+\emph{Algebraic cycles and poles of zeta functions},
+in \emph{Arithmetical Algebraic Geometry} (Proc.\ Conf.\ Purdue Univ., 1963), Harper \& Row, New York, 1965, 93--110.
+
+\bibitem{Zarhin1983}
+Yu.~G. Zarhin,
+\href{https://doi.org/10.1515/crll.1983.341.193}{\emph{Hodge groups of $K3$ surfaces}},
+J.\ Reine Angew.\ Math.\ \textbf{341} (1983), 193--220.
 \end{thebibliography}
 \end{document}
